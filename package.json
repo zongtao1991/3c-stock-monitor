@@ -1,0 +1,15 @@
+{
+  "name": "3c-stock-monitor",
+  "version": "1.0.0",
+  "description": "海外二手3C数码库存检测平台 - eBay & Swappa",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "better-sqlite3": "^9.4.3",
+    "node-fetch": "^2.7.0",
+    "cheerio": "^1.0.0-rc.12"
+  }
+}

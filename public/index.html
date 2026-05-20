@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3C Stock Monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">📡</span>
+      <span class="logo-text">3C Monitor</span>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-item active" data-page="dashboard"><span class="nav-icon">📊</span> Dashboard</li>
+      <li class="nav-item" data-page="monitors"><span class="nav-icon">🔍</span> Monitors</li>
+      <li class="nav-item" data-page="alerts"><span class="nav-icon">🔔</span> Price Alerts</li>
+      <li class="nav-item" data-page="logs"><span class="nav-icon">📋</span> Alert Logs</li>
+      <li class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span> Settings</li>
+    </ul>
+  </nav>
+  <main class="content">
+    <!-- Dashboard -->
+    <section id="page-dashboard" class="page active">
+      <h2>Dashboard</h2>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="card">
+        <h3>Recent Triggers</h3>
+        <div id="recent-triggers"></div>
+      </div>
+    </section>
+
+    <!-- Monitors -->
+    <section id="page-monitors" class="page">
+      <h2>Store Monitors</h2>
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="showAddMonitor()">+ Add Monitor</button>
+      </div>
+      <div id="monitor-list"></div>
+      <!-- Add Monitor Modal -->
+      <div class="modal" id="modal-monitor">
+        <div class="modal-content">
+          <h3>Add Store Monitor</h3>
+          <form id="form-monitor" onsubmit="addMonitor(event)">
+            <label>Platform
+              <select name="platform" required>
+                <option value="ebay">eBay</option>
+                <option value="swappa">Swappa</option>
+              </select>
+            </label>
+            <label>Store ID / Seller Name
+              <input name="store_id" required placeholder="e.g. techdeals2024">
+            </label>
+            <label>Display Name (optional)
+              <input name="store_name" placeholder="e.g. Tech Deals Store">
+            </label>
+            <label>Check Interval (min)
+              <input name="check_interval_min" type="number" value="30" min="5" max="1440">
+            </label>
+            <div class="form-actions">
+              <button type="button" class="btn" onclick="closeModal('modal-monitor')">Cancel</button>
+              <button type="submit" class="btn btn-primary">Add</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- Products Modal -->
+      <div class="modal" id="modal-products">
+        <div class="modal-content modal-wide">
+          <h3 id="products-title">Products</h3>
+          <div id="products-list"></div>
+          <div class="form-actions">
+            <button class="btn" onclick="closeModal('modal-products')">Close</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Price Alerts -->
+    <section id="page-alerts" class="page">
+      <h2>Price Alerts</h2>
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="showAddAlert()">+ Add Alert Rule</button>
+      </div>
+      <div id="alert-list"></div>
+      <div class="modal" id="modal-alert">
+        <div class="modal-content">
+          <h3>Add Price Alert</h3>
+          <form id="form-alert" onsubmit="addAlert(event)">
+            <label>Keyword
+              <input name="keyword" required placeholder="e.g. iPhone 14 Pro">
+            </label>
+            <label>Platform
+              <select name="platform">
+                <option value="all">All Platforms</option>
+                <option value="ebay">eBay</option>
+                <option value="swappa">Swappa</option>
+              </select>
+            </label>
+            <label>Max Price (USD)
+              <input name="max_price" type="number" step="0.01" required placeholder="e.g. 500">
+            </label>
+            <div class="form-actions">
+              <button type="button" class="btn" onclick="closeModal('modal-alert')">Cancel</button>
+              <button type="submit" class="btn btn-primary">Add</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alert Logs -->
+    <section id="page-logs" class="page">
+      <h2>Alert Logs</h2>
+      <div id="log-list"></div>
+    </section>
+    <!-- Settings -->
+    <section id="page-settings" class="page">
+      <h2>Settings</h2>
+      <div class="card">
+        <h3>Telegram Notification</h3>
+        <div id="tg-status"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary btn-sm" onclick="testTg()">Send Test Message</button>
+          <span id="tg-test-result" style="margin-left:10px;font-size:13px"></span>
+        </div>
+        <div style="margin-top:16px;font-size:13px;color:var(--text2)">
+          <p>Set environment variables before starting:</p>
+          <pre style="background:var(--bg);padding:10px;border-radius:6px;margin-top:8px;overflow-x:auto">TG_BOT_TOKEN=your_bot_token TG_CHAT_ID=your_chat_id node server.js</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
